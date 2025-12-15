@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block body %}
+<div class="mb-3">
+            <a href="{{ path('app_main') }}">Volver al Menú principal</a>
+        </div>
+<h1>Lista de Usuarios</h1>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Nombre</th>
+        <th>Casa</th>
+        <th>Roles</th>
+        <th>Acciones</th>
+    </tr>
+    {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.username }}</td>
+            <td>{{ usuario.casa }}</td>
+            <td>
+            {% if 'ROLE_PROFESOR' in usuario.roles %}
+                Profesor
+            {% else %}
+                Alumno
+            {% endif %}
+            </td>
+            <td>
+                {% if 'ROLE_PROFESOR' not in usuario.roles %}
+                    <a href="{{ path('usuarios_hacer_profesor', {'id': usuario.id}) }}">
+                        <button>Hacer Profesor</button>
+                    </a>
+                {% endif %}
+                <button disabled>Añadir a la clase</button>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

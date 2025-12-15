@@ -11,7 +11,13 @@
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
-    <body>
+    <body class="{{ app.user ? app.user.casa|lower : '' }}">
+    {% if app.user %}
+        <div class="mb-3">
+            Hola {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+        </div>
+    {% endif %}
+    
         {% block body %}{% endblock %}
     </body>
 </html>

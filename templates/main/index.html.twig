@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bienvenido a Hogwarts{% endblock %}
+
+{% block stylesheets %}
+<style>
+body.gryffindor { background-color: #7f0909; color: white; }
+body.slytherin { background-color: #0d6217; color: white; }
+body.ravenclaw { background-color: #222f5b; color: white; }
+body.hufflepuff { background-color: #ecb939; color: black; }
+
+/* Escudo centrado y tamaño fijo */
+.escudo {
+    width: 100px;      /* ancho deseado */
+    height: auto;      
+    position: absolute; /* posición absoluta */
+    top: 50px;          /* distancia desde arriba */
+    right: 20px;        /* distancia desde la derecha */
+}
+/* Centrar todo el contenido */
+.container {
+    text-align: center;
+    margin-top: 100px;  /* separa del escudo */
+    position: relative;  /* para asegurar que el container no afecte al escudo */
+}
+</style>
+{% endblock %}
+
+{% block body %}
+{% set casa = app.user.casa|lower %}
+
+<div class="container">
+    <img src="{{ asset('img/' ~ casa ~ '.png') }}" alt="Escudo de {{ app.user.casa }}" class="escudo"
+        style="max-width: 150px;">
+    <h1>Bienvenido {{ app.user.username }}</h1>
+    <h2>Tu casa: {{ app.user.casa }}</h2>
+    
+</div>
+{% if is_granted('ROLE_PROFESOR') %}
+    <a href="{{ path('usuarios_listar') }}"><button>Gestión de alumnos</button></a>
+{% endif %}
+{% endblock %}
